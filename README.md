@@ -1,6 +1,6 @@
-# Friday Night Funkin' - Sore-skice
+# Friday Night Funkin' - Sore-slice
 
-This Template for Making any Mods and Engines you want, with Mobile Support.
+This engine to play,lol
 
 ![special](docs/img/special.png)
 
