@@ -1,0 +1,17 @@
+name: Aplicar cambios
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  aplicar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          unzip -o Sore-slice-changes.zip
+          rm Sore-slice-changes.zip
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add -A
+          git commit -m "Aplicar cambios de Sore-Slice"
+          git push
