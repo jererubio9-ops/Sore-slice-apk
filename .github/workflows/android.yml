@@ -2,10 +2,31 @@ name: Solo Android
 on: workflow_dispatch
 jobs:
   android:
-    uses: ./.github/workflows/build.yml
-    with:
-      name: Android x64
-      os: macos-15
-      buildArgs: "android -ONLY_ARM64"
-      artifactName: Android x64
-      artifactPath: "export/release/android/bin/app/build/outputs/apk/release/*.apk"
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@main
+      - uses: krdlab/setup-haxe@master
+        with:
+          haxe-version: 4.3.4
+      - name: Instalar librerias
+        run: |
+          haxelib install hmm --quiet
+          haxelib run hmm install --quiet
+      - name: Arreglo de Flixel
+        run: |
+          FILE="$(haxelib config)/flixel/5,6,1/include.xml"
+          perl -pi -e 's/ if="\$\{lime &ge; 8\.2\.0\}"//' "$FILE"
+      - name: Configurar Android
+        run: |
+          haxelib run lime config ANDROID_SDK $ANDROID_HOME
+          haxelib run lime config ANDROID_NDK_ROOT $ANDROID_NDK_LATEST_HOME
+          haxelib run lime config JAVA_HOME $JAVA_HOME_17_X64
+          haxelib run lime config ANDROID_SETUP true
+      - name: Compilar
+        run: haxelib run lime build android -ONLY_ARM64
+      - uses: actions/upload-artifact@main
+        with:
+          name: SoreSlice-APK
+          path: export/release/android/bin/app/build/outputs/apk/release/*.apk
+          if-no-files-found: error
+
