@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="logoBumpin.png">
+<SubTexture name="logo bumpin0000" x="0" y="0" width="663" height="467" frameX="0" frameY="0" frameWidth="663" frameHeight="467"/>
+<SubTexture name="logo bumpin0001" x="667" y="0" width="651" height="458" frameX="-6" frameY="-4" frameWidth="663" frameHeight="467"/>
+<SubTexture name="logo bumpin0002" x="1322" y="0" width="639" height="449" frameX="-12" frameY="-9" frameWidth="663" frameHeight="467"/>
+<SubTexture name="logo bumpin0003" x="0" y="471" width="626" height="440" frameX="-18" frameY="-13" frameWidth="663" frameHeight="467"/>
+<SubTexture name="logo bumpin0004" x="630" y="471" width="620" height="436" frameX="-21" frameY="-15" frameWidth="663" frameHeight="467"/>
+<SubTexture name="logo bumpin0005" x="1254" y="471" width="620" height="436" frameX="-21" frameY="-15" frameWidth="663" frameHeight="467"/>
+</TextureAtlas>
