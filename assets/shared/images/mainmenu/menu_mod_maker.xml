@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="menu_mod_maker.png">
+<SubTexture name="mod_maker idle0000" x="0" y="0" width="460" height="95"/>
+<SubTexture name="mod_maker selected0000" x="0" y="99" width="500" height="103"/>
+</TextureAtlas>
