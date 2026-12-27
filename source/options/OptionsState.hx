@@ -14,6 +14,7 @@ class OptionsState extends MusicBeatState
 		'Gameplay'
 		#if TRANSLATIONS_ALLOWED , 'Language' #end
 		,'Mobile Options'
+		,'Spam'
 	];
 	private var grpOptions:FlxTypedGroup<Alphabet>;
 	private static var curSelected:Int = 0;
@@ -39,6 +40,8 @@ class OptionsState extends MusicBeatState
 				openSubState(new options.GameplaySettingsSubState());
 			case 'Adjust Delay and Combo':
 				MusicBeatState.switchState(new options.NoteOffsetState());
+			case 'Spam':
+				openSubState(new options.SpamSettingsSubState());
 			case 'Mobile Options':
 				openSubState(new mobile.options.MobileOptionsSubState());
 			case 'Language':
@@ -80,7 +83,7 @@ class OptionsState extends MusicBeatState
 		{
 			var optionText:Alphabet = new Alphabet(0, 0, Language.getPhrase('options_$option', option), true);
 			optionText.screenCenter();
-			optionText.y += (92 * (num - (options.length / 2))) + 45;
+			optionText.y += (74 * (num - (options.length / 2))) + 45;
 			grpOptions.add(optionText);
 		}
 
