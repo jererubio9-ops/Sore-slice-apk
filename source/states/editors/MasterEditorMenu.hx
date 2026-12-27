@@ -9,7 +9,10 @@ import states.FreeplayState;
 
 class MasterEditorMenu extends MusicBeatState
 {
+	public static var easy:Bool = false;
+
 	var options:Array<String> = [
+		'Mod Maker Easy',
 		'Chart Editor',
 		'Character Editor',
 		'Stage Editor',
@@ -42,6 +45,8 @@ class MasterEditorMenu extends MusicBeatState
 		grpTexts = new FlxTypedGroup<Alphabet>();
 		add(grpTexts);
 
+		if (easy) options = ['Cancion y Chart', 'Personaje e Icono', 'Fondo', 'Semana'];
+
 		for (i in 0...options.length)
 		{
 			var leText:Alphabet = new Alphabet(90, 320, options[i], true);
@@ -71,6 +76,17 @@ class MasterEditorMenu extends MusicBeatState
 		changeDirectory();
 		#end
 		changeSelection();
+
+		if (easy)
+		{
+			var title:FlxSprite = new FlxSprite(0, 30);
+			title.frames = Paths.getSparrowAtlas('mainmenu/menu_mod_maker');
+			title.animation.addByPrefix('selected', 'mod_maker selected', 24, true);
+			title.animation.play('selected');
+			title.updateHitbox();
+			title.screenCenter(X);
+			add(title);
+		}
 
 		FlxG.mouse.visible = false;
 
@@ -104,19 +120,31 @@ class MasterEditorMenu extends MusicBeatState
 
 		if (controls.BACK)
 		{
-			MusicBeatState.switchState(new MainMenuState());
+			if (easy)
+			{
+				easy = false;
+				MusicBeatState.switchState(new MasterEditorMenu());
+			}
+			else
+				MusicBeatState.switchState(new MainMenuState());
 		}
 
 		if (controls.ACCEPT)
 		{
+			if (options[curSelected] == 'Mod Maker Easy')
+			{
+				easy = true;
+				MusicBeatState.switchState(new MasterEditorMenu());
+				return;
+			}
 			switch(options[curSelected]) {
-				case 'Chart Editor'://felt it would be cool maybe
+				case 'Chart Editor' | 'Cancion y Chart'://felt it would be cool maybe
 					LoadingState.loadAndSwitchState(new ChartingState(), false);
-				case 'Character Editor':
+				case 'Character Editor' | 'Personaje e Icono':
 					LoadingState.loadAndSwitchState(new CharacterEditorState(Character.DEFAULT_CHARACTER, false));
-				case 'Stage Editor':
+				case 'Stage Editor' | 'Fondo':
 					LoadingState.loadAndSwitchState(new StageEditorState());
-				case 'Week Editor':
+				case 'Week Editor' | 'Semana':
 					MusicBeatState.switchState(new WeekEditorState());
 				case 'Menu Character Editor':
 					MusicBeatState.switchState(new MenuCharacterEditorState());
