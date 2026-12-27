@@ -192,7 +192,7 @@ class EasyModMakerState extends MusicBeatState
 			if (!FileSystem.exists(week))
 			{
 				FileSystem.createDirectory(base + 'weeks');
-				File.saveContent(week, Json.stringify({songs: [[song.name, 'dad', [255, 191, 0]]], weekCharacters: ['dad', 'bf', 'gf'],
+				File.saveContent(week, Json.stringify({songs: [([song.name, 'dad', [255, 191, 0]] : Array<Dynamic>)],, weekCharacters: ['dad', 'bf', 'gf'],
 					weekBackground: 'stage', weekName: song.name, storyName: song.name, difficulties: 'Normal', weekBefore: 'tutorial',
 					startUnlocked: true, hideStoryMode: true, hideFreeplay: false}));
 			}
