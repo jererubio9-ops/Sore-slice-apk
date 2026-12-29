@@ -133,8 +133,7 @@ class MasterEditorMenu extends MusicBeatState
 		{
 			if (options[curSelected] == 'Mod Maker Easy')
 			{
-				easy = true;
-				MusicBeatState.switchState(new MasterEditorMenu());
+				MusicBeatState.switchState(new EasyModMakerState());
 				return;
 			}
 			switch(options[curSelected]) {
