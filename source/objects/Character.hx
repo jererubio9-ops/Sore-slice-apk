@@ -139,6 +139,8 @@ class Character extends FlxSprite
 		hasMissAnimations = hasAnimation('singLEFTmiss') || hasAnimation('singDOWNmiss') || hasAnimation('singUPmiss') || hasAnimation('singRIGHTmiss');
 		recalculateDanceIdle();
 		dance();
+		if (curCharacter == 'bf' || curCharacter.startsWith('bf-'))
+			shader = shaders.BFHairShader.make(ClientPrefs.data.bfHair);
 	}
 
 	public function loadCharacterFile(json:Dynamic)
