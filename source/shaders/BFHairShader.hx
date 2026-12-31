@@ -33,8 +33,10 @@ class BFHairShader extends FlxShader
 			gl_FragColor = color;
 		}
 	')
-	public function new()
+		public function new()
+	{
 		super();
+	}
 
 	public static function make(name:String):BFHairShader
 	{
