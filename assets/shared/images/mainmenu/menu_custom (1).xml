@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="menu_custom.png">
+<SubTexture name="custom idle0000" x="0" y="0" width="420" height="121"/>
+<SubTexture name="custom selected0000" x="0" y="125" width="450" height="130"/>
+</TextureAtlas>
